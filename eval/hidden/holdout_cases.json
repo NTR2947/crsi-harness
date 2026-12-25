@@ -1,0 +1,17 @@
+[
+  {
+    "id": "hid_001",
+    "input": "  CRSI HARNESS  ",
+    "expected": "crsi harness"
+  },
+  {
+    "id": "hid_002",
+    "input": "Alpha-Beta-Gamma",
+    "expected": "alpha_beta_gamma"
+  },
+  {
+    "id": "hid_003",
+    "input": "  No Change Needed  ",
+    "expected": "no change needed"
+  }
+]

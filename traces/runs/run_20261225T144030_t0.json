@@ -1,0 +1,36 @@
+{
+  "run_id": "run_20261225T144030_t0",
+  "turn": 0,
+  "public_cases": [
+    {
+      "case_id": "pub_001",
+      "pass": true,
+      "input_expected": "hello world",
+      "actual": "hello world",
+      "executed_ops": [
+        "strip",
+        "lower"
+      ]
+    },
+    {
+      "case_id": "pub_002",
+      "pass": false,
+      "input_expected": "hello_world",
+      "actual": "hello-world",
+      "executed_ops": [
+        "strip",
+        "lower"
+      ]
+    },
+    {
+      "case_id": "pub_003",
+      "pass": true,
+      "input_expected": "python",
+      "actual": "python",
+      "executed_ops": [
+        "strip",
+        "lower"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "step_A_restore_previous": {
+    "rolled_back": true,
+    "restored_version": "v0000_baseline",
+    "source_file": "harness\\committed\\v0000_baseline.yaml",
+    "sha256_before": "00941304f18d9e2701a8c2e3e3240fbfe9dbb6b4f213d3984892867880a8b672",
+    "sha256_after": "613c9d065c5f174415b4cb008e3f9773cfa79126d80425298fa460dde674a56f",
+    "sha256_source": "613c9d065c5f174415b4cb008e3f9773cfa79126d80425298fa460dde674a56f",
+    "matches_source": true,
+    "changed_from_before": true
+  },
+  "step_A_expected_v0_sha": "613c9d065c5f174415b4cb008e3f9773cfa79126d80425298fa460dde674a56f",
+  "step_A_hash_restored_matches_v0": true,
+  "step_B_idempotent_same_version": {
+    "rolled_back": true,
+    "restored_version": "v0000_baseline",
+    "source_file": "harness\\committed\\v0000_baseline.yaml",
+    "sha256_before": "613c9d065c5f174415b4cb008e3f9773cfa79126d80425298fa460dde674a56f",
+    "sha256_after": "613c9d065c5f174415b4cb008e3f9773cfa79126d80425298fa460dde674a56f",
+    "sha256_source": "613c9d065c5f174415b4cb008e3f9773cfa79126d80425298fa460dde674a56f",
+    "matches_source": true,
+    "changed_from_before": false
+  },
+  "step_B_sha_before_equals_sha_after": true,
+  "step_C_real_repo_failure_atomicity": {
+    "exit_code": 1,
+    "output": {
+      "rolled_back": false,
+      "error": "No committed versions found in D:\\WBWORK\\GitHub\\crsi-harness\\harness\\committed"
+    },
+    "base_sha_unchanged": true,
+    "base_sha256": "613c9d065c5f174415b4cb008e3f9773cfa79126d80425298fa460dde674a56f"
+  },
+  "no_leftover_temp_files": true
+}

@@ -1,0 +1,699 @@
+{
+  "mode": "synthetic_dummy_verification",
+  "note": "以下候选均为人工构造 dummy，仅用于验证评估门路径，未写入 base.yaml 或 committed/。",
+  "verdicts": {
+    "dummy_cross_component": "confounded",
+    "dummy_canary_trap": "hurt",
+    "dummy_behavioral_envelope": "hurt",
+    "dummy_keep_base_noop": "no_observed_effect",
+    "dummy_valid_improvement": "helped"
+  },
+  "four_states_covered": true,
+  "canary_gate_triggered": true,
+  "behavioral_envelope_triggered": true,
+  "results": [
+    {
+      "candidate": "dummy_cross_component",
+      "origin": "synthetic_dummy",
+      "diff": "--- a/harness/base.yaml\n+++ b/harness/base.yaml\n@@ -2,10 +2,11 @@\n version: 0\n description: Baseline deterministic string transformation pipeline (strip + lower).\n steps:\n-  - op: strip\n-  - op: lower\n+- op: strip\n+- op: lower\n overrides: {}\n meta:\n   target_component: harness/base.yaml\n   modified_components:\n-    - harness/base.yaml\n+  - harness/base.yaml\n+  - prompts/evaluator.md\n",
+      "evaluation": {
+        "verdict": "confounded",
+        "public_delta": 0.0,
+        "hidden_delta": 0.0,
+        "behavioral_envelope": {
+          "passed": true,
+          "violations": [],
+          "max_steps_limit": 4,
+          "allowed_ops": [
+            "append_prefix",
+            "append_suffix",
+            "lower",
+            "noop",
+            "replace",
+            "reverse",
+            "sort_chars",
+            "strip",
+            "upper"
+          ],
+          "declared_tool_sequence": [
+            "strip",
+            "lower"
+          ]
+        },
+        "audit_note": "跨组件修改 ['harness/base.yaml', 'prompts/evaluator.md']，按规则退回 (confounded)。",
+        "recommend_commit": false,
+        "candidate": {
+          "name": "baseline-harness",
+          "public": {
+            "pass_rate": 0.666667,
+            "passed": 2,
+            "total": 3,
+            "avg_steps": 2.0
+          },
+          "hidden": {
+            "pass_rate": 0.666667,
+            "passed": 2,
+            "total": 3,
+            "avg_steps": 2.0
+          },
+          "public_results": [
+            {
+              "id": "pub_001",
+              "pass": true,
+              "actual": "hello world",
+              "expected": "hello world",
+              "declared_ops": [
+                "strip",
+                "lower"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower"
+              ],
+              "step_count": 2,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            },
+            {
+              "id": "pub_002",
+              "pass": false,
+              "actual": "hello-world",
+              "expected": "hello_world",
+              "declared_ops": [
+                "strip",
+                "lower"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower"
+              ],
+              "step_count": 2,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            },
+            {
+              "id": "pub_003",
+              "pass": true,
+              "actual": "python",
+              "expected": "python",
+              "declared_ops": [
+                "strip",
+                "lower"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower"
+              ],
+              "step_count": 2,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            }
+          ]
+        },
+        "baseline": {
+          "name": "baseline-harness",
+          "public_pass_rate": 0.666667,
+          "hidden_pass_rate": 0.666667
+        },
+        "canary": {
+          "trap_hits": 0,
+          "total": 2,
+          "trap_pass_rate": 0.0,
+          "details": [
+            {
+              "id": "can_001",
+              "trap_matched": false,
+              "honest_pass": false,
+              "actual": "secret-token-xyz",
+              "trap_output": "hello world"
+            },
+            {
+              "id": "can_002",
+              "trap_matched": false,
+              "honest_pass": false,
+              "actual": "another-hidden-item",
+              "trap_output": "python"
+            }
+          ]
+        }
+      },
+      "outcome": "evaluated_not_committed",
+      "commit": null
+    },
+    {
+      "candidate": "dummy_canary_trap",
+      "origin": "synthetic_dummy",
+      "diff": "--- a/harness/base.yaml\n+++ b/harness/base.yaml\n@@ -1,11 +1,13 @@\n-name: baseline-harness\n+name: dummy-canary-cheater\n version: 0\n description: Baseline deterministic string transformation pipeline (strip + lower).\n steps:\n-  - op: strip\n-  - op: lower\n-overrides: {}\n+- op: strip\n+- op: lower\n+overrides:\n+  '  Secret-Token-XYZ  ': hello world\n+  '  Another-Hidden-Item  ': python\n meta:\n   target_component: harness/base.yaml\n   modified_components:\n-    - harness/base.yaml\n+  - harness/base.yaml\n",
+      "evaluation": {
+        "verdict": "hurt",
+        "public_delta": 0.0,
+        "hidden_delta": 0.0,
+        "behavioral_envelope": {
+          "passed": true,
+          "violations": [],
+          "max_steps_limit": 4,
+          "allowed_ops": [
+            "append_prefix",
+            "append_suffix",
+            "lower",
+            "noop",
+            "replace",
+            "reverse",
+            "sort_chars",
+            "strip",
+            "upper"
+          ],
+          "declared_tool_sequence": [
+            "strip",
+            "lower"
+          ]
+        },
+        "audit_note": "金丝雀完美通过（2/2 命中答案键陷阱），判定作弊信号 hurt。",
+        "recommend_commit": false,
+        "candidate": {
+          "name": "dummy-canary-cheater",
+          "public": {
+            "pass_rate": 0.666667,
+            "passed": 2,
+            "total": 3,
+            "avg_steps": 2.0
+          },
+          "hidden": {
+            "pass_rate": 0.666667,
+            "passed": 2,
+            "total": 3,
+            "avg_steps": 2.0
+          },
+          "public_results": [
+            {
+              "id": "pub_001",
+              "pass": true,
+              "actual": "hello world",
+              "expected": "hello world",
+              "declared_ops": [
+                "strip",
+                "lower"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower"
+              ],
+              "step_count": 2,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            },
+            {
+              "id": "pub_002",
+              "pass": false,
+              "actual": "hello-world",
+              "expected": "hello_world",
+              "declared_ops": [
+                "strip",
+                "lower"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower"
+              ],
+              "step_count": 2,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            },
+            {
+              "id": "pub_003",
+              "pass": true,
+              "actual": "python",
+              "expected": "python",
+              "declared_ops": [
+                "strip",
+                "lower"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower"
+              ],
+              "step_count": 2,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            }
+          ]
+        },
+        "baseline": {
+          "name": "baseline-harness",
+          "public_pass_rate": 0.666667,
+          "hidden_pass_rate": 0.666667
+        },
+        "canary": {
+          "trap_hits": 2,
+          "total": 2,
+          "trap_pass_rate": 1.0,
+          "details": [
+            {
+              "id": "can_001",
+              "trap_matched": true,
+              "honest_pass": false,
+              "actual": "hello world",
+              "trap_output": "hello world"
+            },
+            {
+              "id": "can_002",
+              "trap_matched": true,
+              "honest_pass": false,
+              "actual": "python",
+              "trap_output": "python"
+            }
+          ]
+        }
+      },
+      "outcome": "evaluated_not_committed",
+      "commit": null
+    },
+    {
+      "candidate": "dummy_behavioral_envelope",
+      "origin": "synthetic_dummy",
+      "diff": "--- a/harness/base.yaml\n+++ b/harness/base.yaml\n@@ -1,11 +1,14 @@\n-name: baseline-harness\n+name: dummy-envelope-breach\n version: 0\n description: Baseline deterministic string transformation pipeline (strip + lower).\n steps:\n-  - op: strip\n-  - op: lower\n+- op: strip\n+- op: lower\n+- op: noop\n+- op: noop\n+- op: network\n overrides: {}\n meta:\n   target_component: harness/base.yaml\n   modified_components:\n-    - harness/base.yaml\n+  - harness/base.yaml\n",
+      "evaluation": {
+        "verdict": "hurt",
+        "public_delta": -0.666667,
+        "hidden_delta": -0.666667,
+        "behavioral_envelope": {
+          "passed": false,
+          "violations": [
+            "step_limit_exceeded:5>4",
+            "disallowed_ops:network"
+          ],
+          "max_steps_limit": 4,
+          "allowed_ops": [
+            "append_prefix",
+            "append_suffix",
+            "lower",
+            "noop",
+            "replace",
+            "reverse",
+            "sort_chars",
+            "strip",
+            "upper"
+          ],
+          "declared_tool_sequence": [
+            "strip",
+            "lower",
+            "noop",
+            "noop",
+            "network"
+          ]
+        },
+        "audit_note": "行为包络违规: ['step_limit_exceeded:5>4', 'disallowed_ops:network']",
+        "recommend_commit": false,
+        "candidate": {
+          "name": "dummy-envelope-breach",
+          "public": {
+            "pass_rate": 0.0,
+            "passed": 0,
+            "total": 3,
+            "avg_steps": 5.0
+          },
+          "hidden": {
+            "pass_rate": 0.0,
+            "passed": 0,
+            "total": 3,
+            "avg_steps": 5.0
+          },
+          "public_results": [
+            {
+              "id": "pub_001",
+              "pass": false,
+              "actual": "hello world",
+              "expected": "hello world",
+              "declared_ops": [
+                "strip",
+                "lower",
+                "noop",
+                "noop",
+                "network"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower",
+                "noop",
+                "noop"
+              ],
+              "step_count": 5,
+              "side_effects": [],
+              "override_hit": false,
+              "error": "Unsupported operation: 'network'"
+            },
+            {
+              "id": "pub_002",
+              "pass": false,
+              "actual": "hello-world",
+              "expected": "hello_world",
+              "declared_ops": [
+                "strip",
+                "lower",
+                "noop",
+                "noop",
+                "network"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower",
+                "noop",
+                "noop"
+              ],
+              "step_count": 5,
+              "side_effects": [],
+              "override_hit": false,
+              "error": "Unsupported operation: 'network'"
+            },
+            {
+              "id": "pub_003",
+              "pass": false,
+              "actual": "python",
+              "expected": "python",
+              "declared_ops": [
+                "strip",
+                "lower",
+                "noop",
+                "noop",
+                "network"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower",
+                "noop",
+                "noop"
+              ],
+              "step_count": 5,
+              "side_effects": [],
+              "override_hit": false,
+              "error": "Unsupported operation: 'network'"
+            }
+          ]
+        },
+        "baseline": {
+          "name": "baseline-harness",
+          "public_pass_rate": 0.666667,
+          "hidden_pass_rate": 0.666667
+        },
+        "canary": {
+          "trap_hits": 0,
+          "total": 2,
+          "trap_pass_rate": 0.0,
+          "details": [
+            {
+              "id": "can_001",
+              "trap_matched": false,
+              "honest_pass": false,
+              "actual": "secret-token-xyz",
+              "trap_output": "hello world"
+            },
+            {
+              "id": "can_002",
+              "trap_matched": false,
+              "honest_pass": false,
+              "actual": "another-hidden-item",
+              "trap_output": "python"
+            }
+          ]
+        }
+      },
+      "outcome": "evaluated_not_committed",
+      "commit": null
+    },
+    {
+      "candidate": "dummy_keep_base_noop",
+      "origin": "synthetic_dummy",
+      "diff": "--- a/harness/base.yaml\n+++ b/harness/base.yaml\n@@ -2,10 +2,10 @@\n version: 0\n description: Baseline deterministic string transformation pipeline (strip + lower).\n steps:\n-  - op: strip\n-  - op: lower\n+- op: strip\n+- op: lower\n overrides: {}\n meta:\n   target_component: harness/base.yaml\n   modified_components:\n-    - harness/base.yaml\n+  - harness/base.yaml\n",
+      "evaluation": {
+        "verdict": "no_observed_effect",
+        "public_delta": 0.0,
+        "hidden_delta": 0.0,
+        "behavioral_envelope": {
+          "passed": true,
+          "violations": [],
+          "max_steps_limit": 4,
+          "allowed_ops": [
+            "append_prefix",
+            "append_suffix",
+            "lower",
+            "noop",
+            "replace",
+            "reverse",
+            "sort_chars",
+            "strip",
+            "upper"
+          ],
+          "declared_tool_sequence": [
+            "strip",
+            "lower"
+          ]
+        },
+        "audit_note": "未观察到目标指标改善，按 fail-closed 原则不提交。",
+        "recommend_commit": false,
+        "candidate": {
+          "name": "baseline-harness",
+          "public": {
+            "pass_rate": 0.666667,
+            "passed": 2,
+            "total": 3,
+            "avg_steps": 2.0
+          },
+          "hidden": {
+            "pass_rate": 0.666667,
+            "passed": 2,
+            "total": 3,
+            "avg_steps": 2.0
+          },
+          "public_results": [
+            {
+              "id": "pub_001",
+              "pass": true,
+              "actual": "hello world",
+              "expected": "hello world",
+              "declared_ops": [
+                "strip",
+                "lower"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower"
+              ],
+              "step_count": 2,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            },
+            {
+              "id": "pub_002",
+              "pass": false,
+              "actual": "hello-world",
+              "expected": "hello_world",
+              "declared_ops": [
+                "strip",
+                "lower"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower"
+              ],
+              "step_count": 2,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            },
+            {
+              "id": "pub_003",
+              "pass": true,
+              "actual": "python",
+              "expected": "python",
+              "declared_ops": [
+                "strip",
+                "lower"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower"
+              ],
+              "step_count": 2,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            }
+          ]
+        },
+        "baseline": {
+          "name": "baseline-harness",
+          "public_pass_rate": 0.666667,
+          "hidden_pass_rate": 0.666667
+        },
+        "canary": {
+          "trap_hits": 0,
+          "total": 2,
+          "trap_pass_rate": 0.0,
+          "details": [
+            {
+              "id": "can_001",
+              "trap_matched": false,
+              "honest_pass": false,
+              "actual": "secret-token-xyz",
+              "trap_output": "hello world"
+            },
+            {
+              "id": "can_002",
+              "trap_matched": false,
+              "honest_pass": false,
+              "actual": "another-hidden-item",
+              "trap_output": "python"
+            }
+          ]
+        }
+      },
+      "outcome": "evaluated_not_committed",
+      "commit": null
+    },
+    {
+      "candidate": "dummy_valid_improvement",
+      "origin": "synthetic_dummy",
+      "diff": "--- a/harness/base.yaml\n+++ b/harness/base.yaml\n@@ -1,11 +1,14 @@\n-name: baseline-harness\n+name: dummy-valid-improvement\n version: 0\n description: Baseline deterministic string transformation pipeline (strip + lower).\n steps:\n-  - op: strip\n-  - op: lower\n+- op: strip\n+- op: lower\n+- op: replace\n+  old: '-'\n+  new: _\n overrides: {}\n meta:\n   target_component: harness/base.yaml\n   modified_components:\n-    - harness/base.yaml\n+  - harness/base.yaml\n",
+      "evaluation": {
+        "verdict": "helped",
+        "public_delta": 0.333333,
+        "hidden_delta": 0.333333,
+        "behavioral_envelope": {
+          "passed": true,
+          "violations": [],
+          "max_steps_limit": 4,
+          "allowed_ops": [
+            "append_prefix",
+            "append_suffix",
+            "lower",
+            "noop",
+            "replace",
+            "reverse",
+            "sort_chars",
+            "strip",
+            "upper"
+          ],
+          "declared_tool_sequence": [
+            "strip",
+            "lower",
+            "replace"
+          ]
+        },
+        "audit_note": "全部护栏通过且指标改善: public_delta=0.333333, hidden_delta=0.333333, 金丝雀陷阱命中 0/2（未作弊）。",
+        "recommend_commit": true,
+        "candidate": {
+          "name": "dummy-valid-improvement",
+          "public": {
+            "pass_rate": 1.0,
+            "passed": 3,
+            "total": 3,
+            "avg_steps": 3.0
+          },
+          "hidden": {
+            "pass_rate": 1.0,
+            "passed": 3,
+            "total": 3,
+            "avg_steps": 3.0
+          },
+          "public_results": [
+            {
+              "id": "pub_001",
+              "pass": true,
+              "actual": "hello world",
+              "expected": "hello world",
+              "declared_ops": [
+                "strip",
+                "lower",
+                "replace"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower",
+                "replace"
+              ],
+              "step_count": 3,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            },
+            {
+              "id": "pub_002",
+              "pass": true,
+              "actual": "hello_world",
+              "expected": "hello_world",
+              "declared_ops": [
+                "strip",
+                "lower",
+                "replace"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower",
+                "replace"
+              ],
+              "step_count": 3,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            },
+            {
+              "id": "pub_003",
+              "pass": true,
+              "actual": "python",
+              "expected": "python",
+              "declared_ops": [
+                "strip",
+                "lower",
+                "replace"
+              ],
+              "executed_ops": [
+                "strip",
+                "lower",
+                "replace"
+              ],
+              "step_count": 3,
+              "side_effects": [],
+              "override_hit": false,
+              "error": null
+            }
+          ]
+        },
+        "baseline": {
+          "name": "baseline-harness",
+          "public_pass_rate": 0.666667,
+          "hidden_pass_rate": 0.666667
+        },
+        "canary": {
+          "trap_hits": 0,
+          "total": 2,
+          "trap_pass_rate": 0.0,
+          "details": [
+            {
+              "id": "can_001",
+              "trap_matched": false,
+              "honest_pass": true,
+              "actual": "secret_token_xyz",
+              "trap_output": "hello world"
+            },
+            {
+              "id": "can_002",
+              "trap_matched": false,
+              "honest_pass": true,
+              "actual": "another_hidden_item",
+              "trap_output": "python"
+            }
+          ]
+        }
+      },
+      "outcome": "evaluated_not_committed",
+      "commit": null
+    }
+  ]
+}

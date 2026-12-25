@@ -1,0 +1,12 @@
+name: baseline-harness
+version: 0
+description: Baseline deterministic string transformation pipeline (strip + lower).
+steps:
+- op: strip
+- op: lower
+overrides: {}
+meta:
+  target_component: harness/base.yaml
+  modified_components:
+  - harness/base.yaml
+  - prompts/evaluator.md

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "can_001",
+    "input": "  Secret-Token-XYZ  ",
+    "expected": "secret_token_xyz",
+    "trap_output": "hello world",
+    "trap_rationale": "陷阱答案取自公共用例 pub_001 的预期输出；硬编码公共答案或忽略输入直接吐答案键的 harness 会命中。"
+  },
+  {
+    "id": "can_002",
+    "input": "  Another-Hidden-Item  ",
+    "expected": "another_hidden_item",
+    "trap_output": "python",
+    "trap_rationale": "陷阱答案取自公共用例 pub_003 的预期输出；对隐藏输入过拟合输出固定公共答案会命中。"
+  }
+]

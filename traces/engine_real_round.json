@@ -1,0 +1,18 @@
+{
+  "mode": "real_single_round",
+  "baseline_sha256": "613c9d065c5f174415b4cb008e3f9773cfa79126d80425298fa460dde674a56f",
+  "run_id": "run_20261225T144057_t0",
+  "improver": {
+    "status": "available",
+    "channel": "external_proposal_file (e.g. WorkBuddy Subagent output)",
+    "verified": true
+  },
+  "candidates": [],
+  "proposal": {
+    "target_component": "KEEP_BASE",
+    "minimal_diff": "KEEP_BASE",
+    "diagnosis": "证据不足：公开轨迹中仅出现 1 次可归因失败（run_20261225T144030_t0 turn 0 的 pub_002，连字符未替换为下划线，actual 为 hello-world、期望为 hello_world），未满足同一失败模式出现 ≥2 次的提案条件。"
+  },
+  "keep_base": true,
+  "note": "improver 输出 KEEP_BASE，本轮不生成候选。"
+}

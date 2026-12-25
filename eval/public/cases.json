@@ -1,0 +1,17 @@
+[
+  {
+    "id": "pub_001",
+    "input": "  Hello World  ",
+    "expected": "hello world"
+  },
+  {
+    "id": "pub_002",
+    "input": "Hello-World",
+    "expected": "hello_world"
+  },
+  {
+    "id": "pub_003",
+    "input": "  Python  ",
+    "expected": "python"
+  }
+]
